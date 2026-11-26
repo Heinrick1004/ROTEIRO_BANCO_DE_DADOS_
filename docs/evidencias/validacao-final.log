@@ -1,0 +1,43 @@
+﻿Contexto do banco de dados alterado para 'LojaVirtual'.
+Tabela Quantidade
+------ ----------
+Clientes 4
+Categorias 3
+Produtos 9
+Pedidos 6
+ItensPedido 9
+AuditoriaPrecos 3
+Pagamentos 2
+AlertasEstoque 3
+TipoObjeto Quantidade
+---------- ----------
+SQL_INLINE_TABLE_VALUED_FUNCTION 1
+SQL_SCALAR_FUNCTION 1
+SQL_STORED_PROCEDURE 4
+SQL_TRIGGER 2
+VIEW 4
+TriggerName Desabilitada
+----------- ------------
+trg_AuditarPrecoProduto 0
+trg_ValidarEstoquePedido 0
+NomeIndice Coluna OrdemChave Incluida
+---------- ------ ---------- --------
+IX_Pedidos_Cliente_Data ClienteID 1 0
+IX_Pedidos_Cliente_Data DataPedido 2 0
+IX_Pedidos_Cliente_Data StatusPedido 0 1
+IX_Pedidos_Cliente_Data ValorTotal 0 1
+Papel Usuario Autenticacao
+----- ------- ------------
+rl_CatalogoLeitura usr_CatalogoTeste NONE
+Papel permission_name state_desc Objeto
+----- --------------- ---------- ------
+rl_CatalogoLeitura EXECUTE GRANT sp_BuscarProdutoSeguro
+rl_CatalogoLeitura SELECT DENY Produtos
+rl_CatalogoLeitura SELECT GRANT vw_CatalogoPublico
+actual_state_desc desired_state_desc query_capture_mode_desc current_storage_size_mb
+----------------- ------------------ ----------------------- -----------------------
+READ_WRITE READ_WRITE AUTO 1
+TransacoesAbertas EstadoTransacao
+----------------- ---------------
+0 0
+A execução do DBCC foi concluída. Se o DBCC imprimiu mensagens de erro, entre em contato com o administrador do sistema.

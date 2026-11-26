@@ -1,0 +1,4 @@
+﻿Contexto do banco de dados alterado para 'LojaVirtual'.
+NivelIsolamento EstoqueLido DuracaoMS TransacoesAbertas
+--------------- ----------- --------- -----------------
+SERIALIZABLE 10 6004 0

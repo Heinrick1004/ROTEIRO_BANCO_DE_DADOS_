@@ -1,0 +1,25 @@
+﻿Contexto do banco de dados alterado para 'LojaVirtual'.
+PedidoID Cliente StatusPedido ValorTotal
+-------- ------- ------------ ----------
+1 Ana Souza Pago 357.00
+2 Bruno Lima Pago 4499.00
+3 Carla Mendes Pago 999.80
+4 Diego Alves Pendente 1494.00
+Produto Estoque
+------- -------
+Cadeira Escritório 4
+Headset USB 4
+Monitor 24 7
+Mouse Wireless 28
+Notebook Pro 9
+Teclado Mecânico 14
+AuditoriaID ProdutoID PrecoAnterior PrecoNovo DataAlteracao
+----------- --------- ------------- --------- -------------
+1 4 95.00 96.00 2026-11-26 20:40:20
+2 5 189.00 190.00 2026-11-26 20:40:20
+3 4 96.00 97.00 2026-11-26 20:40:20
+TriggerName Desabilitada
+----------- ------------
+trg_AuditarPrecoProduto 0
+trg_ValidarEstoquePedido 0
+A execução do DBCC foi concluída. Se o DBCC imprimiu mensagens de erro, entre em contato com o administrador do sistema.

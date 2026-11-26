@@ -1,0 +1,11 @@
+﻿Contexto do banco de dados alterado para 'LojaVirtual'.
+NomeIndice Coluna OrdemChave Incluida
+---------- ------ ---------- --------
+IX_Pedidos_Cliente_Data ClienteID 1 0
+IX_Pedidos_Cliente_Data DataPedido 2 0
+IX_Pedidos_Cliente_Data StatusPedido 0 1
+IX_Pedidos_Cliente_Data ValorTotal 0 1
+IndicePropostoItensPedidoCriado
+-------------------------------
+0
+A execução do DBCC foi concluída. Se o DBCC imprimiu mensagens de erro, entre em contato com o administrador do sistema.

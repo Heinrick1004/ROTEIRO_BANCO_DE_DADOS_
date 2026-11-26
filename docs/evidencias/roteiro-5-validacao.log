@@ -1,0 +1,16 @@
+﻿Contexto do banco de dados alterado para 'LojaVirtual'.
+PodeVerEstadoServidor PodeVerEstadoPerformance
+--------------------- ------------------------
+1 1
+Cliente PedidoID StatusPedido ValorTotal QuantidadePagamentos
+------- -------- ------------ ---------- --------------------
+Diego Alves 4 Pendente 1494.00 0
+Diego Alves 5 Pago 79.90 1
+Diego Alves 6 Pago 79.90 1
+Produto Estoque
+------- -------
+Luminária de Mesa 10
+TransacoesAbertas EstadoTransacao
+----------------- ---------------
+0 0
+A execução do DBCC foi concluída. Se o DBCC imprimiu mensagens de erro, entre em contato com o administrador do sistema.

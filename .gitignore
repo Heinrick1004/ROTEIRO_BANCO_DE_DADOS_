@@ -1,0 +1,11 @@
+# Arquivos locais do SQL Server Management Studio
+*.sqlproj.user
+*.suo
+*.user
+
+# Exports temporarios (os logs reais em docs/evidencias sao mantidos)
+*.tmp
+*.bak
+*.trn
+
+# Logs reais em docs/evidencias são versionados. Adicione capturas grandes seletivamente.

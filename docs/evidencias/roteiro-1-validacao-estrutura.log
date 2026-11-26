@@ -1,0 +1,24 @@
+Contexto do banco de dados alterado para 'LojaVirtual'.
+Tabela Quantidade
+------ ----------
+Clientes 3
+Categorias 3
+Produtos 8
+Pedidos 3
+ItensPedido 5
+Tipo Quantidade
+---- ----------
+PK 5
+UQ 3
+CHECK 7
+FK 4
+ChaveEstrangeira Desabilitada NaoConfiavel
+---------------- ------------ ------------
+FK_ItensPedido_Pedidos 0 0
+FK_ItensPedido_Produtos 0 0
+FK_Pedidos_Clientes 0 0
+FK_Produtos_Categorias 0 0
+Nome PrecoAtual PrecoHistorico
+---- ---------- --------------
+Teclado Mecânico 189.00 179.00
+A execução do DBCC foi concluída. Se o DBCC imprimiu mensagens de erro, entre em contato com o administrador do sistema.

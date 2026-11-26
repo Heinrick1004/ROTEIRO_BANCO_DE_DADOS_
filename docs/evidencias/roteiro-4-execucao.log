@@ -1,0 +1,26 @@
+﻿Contexto do banco de dados alterado para 'LojaVirtual'.
+Alteracao somente de estoque nao gerou auditoria; estoque de teste revertido.
+AuditoriaID ProdutoID PrecoAnterior PrecoNovo DataAlteracao
+----------- --------- ------------- --------- -------------
+1 4 95.00 96.00 2026-11-26 20:40:20
+2 5 189.00 190.00 2026-11-26 20:40:20
+3 4 96.00 97.00 2026-11-26 20:40:20
+Estoques apos o pagamento individual e o pagamento em lote
+ProdutoID Nome Estoque
+--------- ---- -------
+7 Cadeira Escritório 4
+6 Headset USB 4
+2 Monitor 24 7
+4 Mouse Wireless 28
+1 Notebook Pro 9
+5 Teclado Mecânico 14
+PedidoID StatusPedido ValorTotal Produto EstoqueAtual QuantidadeSolicitada
+-------- ------------ ---------- ------- ------------ --------------------
+4 Pendente 1494.00 Headset USB 4 6
+TriggerName Desabilitada
+----------- ------------
+trg_AuditarPrecoProduto 1
+TriggerName Desabilitada
+----------- ------------
+trg_ValidarEstoquePedido 1
+Roteiro 4 executado: auditoria, pagamento em lote e bloqueio de estoque insuficiente validados.

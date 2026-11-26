@@ -1,0 +1,7 @@
+﻿Contexto do banco de dados alterado para 'LojaVirtual'.
+ErroConcorrente Mensagem
+--------------- --------
+51082 Somente pedidos Pendentes podem ser pagos.
+TransacoesAbertas
+-----------------
+0

@@ -1,0 +1,12 @@
+﻿Contexto do banco de dados alterado para 'LojaVirtual'.
+PedidoID StatusPedido ValorTotal ValorPago FormaPagamento EstoqueAtual
+-------- ------------ ---------- --------- -------------- ------------
+5 Pago 79.90 79.90 PIX 11
+ErroEsperadoFaltaEstoque EstoqueAntes EstoqueDepois PagamentosParciais
+------------------------ ------------ ------------- ------------------
+51050 4 4 0
+PedidoIDParaTesteConcorrente StatusPedido ValorTotal
+---------------------------- ------------ ----------
+6 Pendente 79.90
+Pedido concorrente permanece Pendente e esta pronto para o teste em duas conexoes.
+Roteiro 5: transacoes de pagamento validadas; confira @@TRANCOUNT = 0.
