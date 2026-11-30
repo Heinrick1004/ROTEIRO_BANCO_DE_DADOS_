@@ -105,6 +105,11 @@ BEGIN CATCH
     THROW;
 END CATCH;
 
+IF CURSOR_STATUS('local', 'cur_Estoque') <> -3
+    THROW 51125, 'Validacao R6: o cursor nao foi desalocado apos a execucao normal.', 1;
+
+PRINT 'Execucao normal: CURSOR_STATUS confirmou o cursor desalocado.';
+
 SET @DuracaoCursorMS = DATEDIFF(millisecond, @InicioCursor, SYSUTCDATETIME());
 
 PRINT 'Resultado produzido pelo cursor';
@@ -114,7 +119,34 @@ FROM @AlertasCursor AS ac
 INNER JOIN dbo.Produtos AS p ON p.ProdutoID = ac.ProdutoID
 ORDER BY ac.ProdutoID;
 
-/* 6.4 - A mesma classificacao em operacao orientada a conjuntos. */
+/* 6.4 - Exercita o CATCH do cursor e comprova CLOSE/DEALLOCATE apos erro. */
+DECLARE @ValorCursorErro int;
+DECLARE @ErroCursorTeste int = NULL;
+
+BEGIN TRY
+    DECLARE cur_EstoqueErro CURSOR LOCAL FAST_FORWARD FOR
+        SELECT 1;
+
+    OPEN cur_EstoqueErro;
+    FETCH NEXT FROM cur_EstoqueErro INTO @ValorCursorErro;
+    THROW 51123, 'Erro controlado para testar a liberacao do cursor.', 1;
+END TRY
+BEGIN CATCH
+    SET @ErroCursorTeste = ERROR_NUMBER();
+
+    IF CURSOR_STATUS('local', 'cur_EstoqueErro') >= 0
+        CLOSE cur_EstoqueErro;
+    IF CURSOR_STATUS('local', 'cur_EstoqueErro') > -3
+        DEALLOCATE cur_EstoqueErro;
+END CATCH;
+
+IF @ErroCursorTeste <> 51123
+   OR CURSOR_STATUS('local', 'cur_EstoqueErro') <> -3
+    THROW 51124, 'Validacao R6: o cursor nao foi liberado apos o erro controlado.', 1;
+
+PRINT 'Erro controlado capturado; CURSOR_STATUS confirmou o cursor desalocado.';
+
+/* 6.5 - A mesma classificacao em operacao orientada a conjuntos. */
 DECLARE @AlertasConjunto TABLE
 (
     ProdutoID int NOT NULL PRIMARY KEY,
@@ -181,7 +213,7 @@ WHERE NOT EXISTS
 
 SET STATISTICS TIME OFF;
 
-/* 6.5 - Contagem didatica com variaveis, IF/ELSE, WHILE, CONTINUE e BREAK. */
+/* 6.6 - Contagem didatica com variaveis, IF/ELSE, WHILE, CONTINUE e BREAK. */
 DECLARE @TotalAlertas int = (SELECT COUNT(*) FROM dbo.AlertasEstoque);
 DECLARE @IndiceAlerta int = 1;
 DECLARE @Urgentes int = 0;
@@ -220,7 +252,7 @@ BEGIN
     PRINT CONCAT('Alertas URGENTE: ', @Urgentes, '; alertas ATENCAO: ', @Atencao, '.');
 END;
 
-/* 6.6 - Garantir que o desafio nao alterou estoque nem pagamentos. */
+/* 6.7 - Garantir que o desafio nao alterou estoque nem pagamentos. */
 IF EXISTS
 (
     SELECT 1

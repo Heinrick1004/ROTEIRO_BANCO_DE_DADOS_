@@ -1,0 +1,7 @@
+Contexto do banco de dados alterado para 'LojaVirtual'.
+SessaoAlvo Banco                                                                                                                            Etapa                                                            
+---------- -------------------------------------------------------------------------------------------------------------------------------- -----------------------------------------------------------------
+        54 LojaVirtual                                                                                                                      WAITFOR iniciado; execute 08-monitor-sessao.sql em outra conexao.
+SessaoAlvo TransacoesAbertas Etapa                                                       
+---------- ----------------- ------------------------------------------------------------
+        54                 0 WAITFOR concluido; nenhuma alteracao de dados foi realizada.

@@ -1,0 +1,7 @@
+Contexto do banco de dados alterado para 'LojaVirtual'.
+PedidoID    Resultado                         
+----------- ----------------------------------
+          7 Pagamento concluido nesta conexao.
+TransacoesAbertas EstadoTransacao
+----------------- ---------------
+                0               0

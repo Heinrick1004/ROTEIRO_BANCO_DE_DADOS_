@@ -1,0 +1,4 @@
+﻿Contexto do banco de dados alterado para 'LojaVirtual'.
+PedidoIDConcorrente DataPedido                             StatusInicial ValorPedido  EstoqueAntesDoTeste QuantidadeSolicitada
+------------------- -------------------------------------- ------------- ------------ ------------------- --------------------
+                  7                    2026-06-01 10:00:00 Pendente             79.90                  10                    1

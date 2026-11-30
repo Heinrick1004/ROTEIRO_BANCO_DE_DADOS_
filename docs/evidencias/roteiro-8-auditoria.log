@@ -1,0 +1,52 @@
+﻿Contexto do banco de dados alterado para 'LojaVirtual'.
+Catalogo publico no contexto de usr_CatalogoTeste
+ProdutoID   Nome                                                                                                                                                   Preco        Disponibilidade
+----------- ------------------------------------------------------------------------------------------------------------------------------------------------------ ------------ ---------------
+          9 Cabo HDMI                                                                                                                                                     29.90 Indisponível   
+          7 Cadeira Escritório                                                                                                                                           499.90 Disponível     
+          6 Headset USB                                                                                                                                                  249.00 Disponível     
+          8 Luminária de Mesa                                                                                                                                             79.90 Disponível     
+          2 Monitor 24                                                                                                                                                   999.00 Disponível     
+          4 Mouse Wireless                                                                                                                                                97.00 Disponível     
+          1 Notebook Pro                                                                                                                                                3500.00 Disponível     
+          5 Teclado Mecânico                                                                                                                                             190.00 Disponível     
+Busca parametrizada comum
+ProdutoID   Nome                                                                                                                                                   Preco        Disponibilidade
+----------- ------------------------------------------------------------------------------------------------------------------------------------------------------ ------------ ---------------
+          9 Cabo HDMI                                                                                                                                                     29.90 Indisponível   
+Busca por produto inexistente (resultado vazio)
+ProdutoID   Nome                                                                                                                                                   Preco        Disponibilidade
+----------- ------------------------------------------------------------------------------------------------------------------------------------------------------ ------------ ---------------
+Busca com apostrofo literal (resultado vazio, sem erro de sintaxe)
+ProdutoID   Nome                                                                                                                                                   Preco        Disponibilidade
+----------- ------------------------------------------------------------------------------------------------------------------------------------------------------ ------------ ---------------
+PodeLerView PodeLerTabelaProdutos PodeExecutarBusca PodeAtualizarPreco PodeProcessarPagamento ErroAcessoDireto
+----------- --------------------- ----------------- ------------------ ---------------------- ----------------
+          1                     0                 1                  0                      0              229
+Contexto de seguranca revertido apos os testes.
+Teste de erro controlado confirmou REVERT no CATCH.
+SessaoAtual BancoAtual                                                                                                                       Orientacao                                                                  
+----------- -------------------------------------------------------------------------------------------------------------------------------- ----------------------------------------------------------------------------
+         82 LojaVirtual                                                                                                                      Use o script observador em outra conexao SQLCMD com o ID da sessao de teste.
+actual_state_desc                                            desired_state_desc                                           readonly_reason query_capture_mode_desc                                      current_storage_size_mb max_storage_size_mb 
+------------------------------------------------------------ ------------------------------------------------------------ --------------- ------------------------------------------------------------ ----------------------- --------------------
+READ_WRITE                                                   READ_WRITE                                                                 0 AUTO                                                                               1                 1000
+query_id             query_text_id        QueryTextBytes       QuantidadePlanos TotalExecucoes       DuracaoMediaMicrosegundos
+-------------------- -------------------- -------------------- ---------------- -------------------- -------------------------
+                 278                    9                  484                1                    1                    250.00
+                 277                    8                  438                1                    1                    642.00
+                 276                    9                  484                1                    1                    591.00
+                 275                    8                  438                1                    1                    250.00
+                 274                    8                  438                1                    2                    269.00
+                 269                   15                  662                1                    6                     72.00
+                 184                   11                  430                1                    2                   2683.50
+                 183                   10                  192                1                    2                     25.00
+                 182                    9                  484                1                    4                    174.00
+                 181                    8                  438                1                    4                    110.00
+SchemaProcedure                                                                                                                  ProcedureName                                                                                                                    Parametro                                                                                                                        Tipo                                                                                                                             TamanhoBytes Definicao                        
+-------------------------------------------------------------------------------------------------------------------------------- -------------------------------------------------------------------------------------------------------------------------------- -------------------------------------------------------------------------------------------------------------------------------- -------------------------------------------------------------------------------------------------------------------------------- ------------ ---------------------------------
+dbo                                                                                                                              sp_AtualizarPrecoProduto                                                                                                         @ProdutoID                                                                                                                       int                                                                                                                                         4 Definicao disponivel para revisao
+dbo                                                                                                                              sp_AtualizarPrecoProduto                                                                                                         @NovoPreco                                                                                                                       decimal                                                                                                                                     9 Definicao disponivel para revisao
+dbo                                                                                                                              sp_AtualizarPrecoProduto                                                                                                         @LinhasAfetadas                                                                                                                  int                                                                                                                                         4 Definicao disponivel para revisao
+Checklist: dbo e colunas-alvo explicitas; tipos de parametros compativeis; sem credenciais; validacoes com THROW; uma atualizacao atomica sem transacao multiparte; nome e comentarios claros; papel de catalogo sem permissao de executar esta procedure.
+Roteiro 8 executado; view, papel, usuario sem login, busca segura e permissoes conferidos.

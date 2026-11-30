@@ -1,0 +1,83 @@
+﻿Contexto do banco de dados alterado para 'LojaVirtual'.
+Teste da funcao escalar: 3 x R$ 10,00
+SubtotalCalculado    
+---------------------
+                30.00
+Subtotal de cada item calculado pela funcao escalar
+ItemPedidoID PedidoID    Produto                                                                                                                                                Quantidade  PrecoUnitario SubtotalCalculado    
+------------ ----------- ------------------------------------------------------------------------------------------------------------------------------------------------------ ----------- ------------- ---------------------
+           3           1 Mouse Wireless                                                                                                                                                   2         89.00                178.00
+           4           1 Teclado Mecânico                                                                                                                                                 1        179.00                179.00
+           1           2 Notebook Pro                                                                                                                                                     1       3500.00               3500.00
+           2           2 Monitor 24                                                                                                                                                       1        999.00                999.00
+           5           3 Cadeira Escritório                                                                                                                                               2        499.90                999.80
+           6           4 Headset USB                                                                                                                                                      3        249.00                747.00
+           7           4 Headset USB                                                                                                                                                      3        249.00                747.00
+           8           5 Luminária de Mesa                                                                                                                                                1         79.90                 79.90
+           9           6 Luminária de Mesa                                                                                                                                                1         79.90                 79.90
+Comparacao do total calculado pela funcao com vw_ResumoPedidos
+PedidoID    Cliente                                                                                                                  ValorCalculado ValorCalculadoPelaFuncao
+----------- ------------------------------------------------------------------------------------------------------------------------ -------------- ------------------------
+          1 Ana Souza                                                                                                                        357.00                   357.00
+          2 Bruno Lima                                                                                                                      4499.00                  4499.00
+          3 Carla Mendes                                                                                                                     999.80                   999.80
+          4 Diego Alves                                                                                                                     1494.00                  1494.00
+          5 Diego Alves                                                                                                                       79.90                    79.90
+          6 Diego Alves                                                                                                                       79.90                    79.90
+Teste da funcao de tabela para cliente com pedidos
+PedidoID    ClienteID   DataPedido                             StatusPedido         ValorTotal    
+----------- ----------- -------------------------------------- -------------------- --------------
+          1           1                    2026-01-05 10:30:00 Pago                         357.00
+Teste da funcao de tabela para cliente sem pedidos
+PedidoID    ClienteID   DataPedido                             StatusPedido         ValorTotal    
+----------- ----------- -------------------------------------- -------------------- --------------
+Teste da funcao de tabela para identificador inexistente (resultado vazio)
+PedidoID    ClienteID   DataPedido                             StatusPedido         ValorTotal    
+----------- ----------- -------------------------------------- -------------------- --------------
+Teste de vw_ProdutosAtivos
+ProdutoID   Produto                                                                                                                                                Categoria                                                                                            Preco        Estoque    
+----------- ------------------------------------------------------------------------------------------------------------------------------------------------------ ---------------------------------------------------------------------------------------------------- ------------ -----------
+          9 Cabo HDMI                                                                                                                                              Acessórios                                                                                                  29.90           0
+          7 Cadeira Escritório                                                                                                                                     Escritório                                                                                                 499.90           4
+          6 Headset USB                                                                                                                                            Acessórios                                                                                                 249.00           4
+          8 Luminária de Mesa                                                                                                                                      Escritório                                                                                                  79.90          10
+          2 Monitor 24                                                                                                                                             Informática                                                                                                999.00           7
+          4 Mouse Wireless                                                                                                                                         Acessórios                                                                                                  97.00          28
+          1 Notebook Pro                                                                                                                                           Informática                                                                                               3500.00           9
+          5 Teclado Mecânico                                                                                                                                       Acessórios                                                                                                 190.00          14
+Teste de vw_ResumoPedidos
+PedidoID    ClienteID   Cliente                                                                                                                  DataPedido                             StatusPedido         QuantidadeItens QuantidadeUnidades ValorCalculado
+----------- ----------- ------------------------------------------------------------------------------------------------------------------------ -------------------------------------- -------------------- --------------- ------------------ --------------
+          1           1 Ana Souza                                                                                                                                   2026-01-05 10:30:00 Pago                               2                  3         357.00
+          2           2 Bruno Lima                                                                                                                                  2026-02-14 14:00:00 Pago                               2                  2        4499.00
+          3           3 Carla Mendes                                                                                                                                2026-03-20 09:15:00 Pago                               1                  2         999.80
+          4           6 Diego Alves                                                                                                                                 2026-04-01 12:00:00 Pendente                           2                  6        1494.00
+          5           6 Diego Alves                                                                                                                                 2026-05-01 10:00:00 Pago                               1                  1          79.90
+          6           6 Diego Alves                                                                                                                                 2026-05-02 10:00:00 Pago                               1                  1          79.90
+Teste de vw_ClientesSemPedidos
+ClienteID   Nome                                                                                                                     Email                                                                                                                                                                                                                                                          Cidade                                                                                               Estado
+----------- ------------------------------------------------------------------------------------------------------------------------ -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------------------------------------------------------------------------------------------------- ------
+          8 Cliente Teste R3                                                                                                         teste.r3.sem.pedidos@lojavirtual.local                                                                                                                                                                                                                         Santos                                                                                               SP    
+Pedidos de Ana com status existente: Pago
+PedidoID    ClienteID   Cliente                                                                                                                  DataPedido                             StatusPedido         QuantidadeItens QuantidadeUnidades ValorCalculado
+----------- ----------- ------------------------------------------------------------------------------------------------------------------------ -------------------------------------- -------------------- --------------- ------------------ --------------
+          1           1 Ana Souza                                                                                                                                   2026-01-05 10:30:00 Pago                               2                  3         357.00
+Todos os pedidos de Ana (status NULL)
+PedidoID    ClienteID   Cliente                                                                                                                  DataPedido                             StatusPedido         QuantidadeItens QuantidadeUnidades ValorCalculado
+----------- ----------- ------------------------------------------------------------------------------------------------------------------------ -------------------------------------- -------------------- --------------- ------------------ --------------
+          1           1 Ana Souza                                                                                                                                   2026-01-05 10:30:00 Pago                               2                  3         357.00
+Cliente existente sem pedidos
+PedidoID    ClienteID   Cliente                                                                                                                  DataPedido                             StatusPedido         QuantidadeItens QuantidadeUnidades ValorCalculado
+----------- ----------- ------------------------------------------------------------------------------------------------------------------------ -------------------------------------- -------------------- --------------- ------------------ --------------
+Identificador inexistente rejeitado pela procedure; erro 51031.
+LinhasAfetadas
+--------------
+             1
+Confirmacao da alteracao pela view
+ProdutoID   Produto                                                                                                                                                Categoria                                                                                            Preco        Estoque    
+----------- ------------------------------------------------------------------------------------------------------------------------------------------------------ ---------------------------------------------------------------------------------------------------- ------------ -----------
+          4 Mouse Wireless                                                                                                                                         Acessórios                                                                                                  95.00          28
+Preco invalido rejeitado pela procedure; erro 51033.
+Produto inexistente rejeitado pela procedure; erro 51034.
+Resumo conceitual: views encapsulam consultas sem parametros; functions retornam um valor ou tabela e podem ser compostas em consultas; procedures executam uma rotina, aceitam parametros e podem alterar dados ou retornar conjuntos e parametros OUTPUT.
+Roteiro 3 executado e objetos confirmados.

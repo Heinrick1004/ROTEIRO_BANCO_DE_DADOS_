@@ -1,0 +1,12 @@
+﻿Contexto do banco de dados alterado para 'LojaVirtual'.
+PedidoID    StatusPedido         ValorTotal     ValorPago      FormaPagamento                 EstoqueAtual
+----------- -------------------- -------------- -------------- ------------------------------ ------------
+          5 Pago                          79.90          79.90 PIX                                      10
+ErroEsperadoFaltaEstoque EstoqueAntes EstoqueDepois PagamentosParciais
+------------------------ ------------ ------------- ------------------
+                   51050            4             4                  0
+PedidoIDParaTesteConcorrente StatusPedido         ValorTotal    
+---------------------------- -------------------- --------------
+                           6 Pago                          79.90
+Teste concorrente ja concluido: o pedido possui um unico pagamento.
+Roteiro 5: transacoes de pagamento validadas; confira @@TRANCOUNT = 0.

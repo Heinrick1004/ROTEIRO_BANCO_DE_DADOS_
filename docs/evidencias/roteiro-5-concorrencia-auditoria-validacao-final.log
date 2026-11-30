@@ -1,0 +1,9 @@
+﻿Contexto do banco de dados alterado para 'LojaVirtual'.
+PedidoID    StatusPedido         ValorTotal     QuantidadePagamentos UnidadesVendidas EstoqueDepoisDoTeste ValorPago     
+----------- -------------------- -------------- -------------------- ---------------- -------------------- --------------
+          7 Pago                          79.90                    1                1                    9          79.90
+TransacoesAbertas EstadoTransacao
+----------------- ---------------
+                0               0
+Mensagem 51154, Nível 16, Estado 1, Servidor [instancia local], Linha 50
+Validacao concorrente R5 falhou: status, pagamento, estoque ou transacao incorretos.

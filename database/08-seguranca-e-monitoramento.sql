@@ -182,21 +182,12 @@ IF EXISTS
 )
     THROW 51143, 'Validacao R8: a view publica expoe uma coluna interna.', 1;
 
-/* 8.5 - Monitoramento restrito a esta sessao; nao inclui outras pessoas. */
-SELECT r.session_id,
-       s.login_name,
-       s.host_name,
-       DB_NAME(r.database_id) AS Banco,
-       r.status,
-       r.command,
-       r.cpu_time,
-       r.total_elapsed_time,
-       r.wait_type
-FROM sys.dm_exec_requests AS r
-INNER JOIN sys.dm_exec_sessions AS s
-    ON s.session_id = r.session_id
-WHERE r.session_id = @@SPID
-  AND s.is_user_process = 1;
+/* 8.5 - Monitoramento em outra conexao: observe uma sessao de teste identificada.
+   Use database/08-sessao-observada.sql e database/08-monitor-sessao.sql.
+   O observador retorna somente ID e metricas, sem login, host ou texto SQL. */
+SELECT @@SPID AS SessaoAtual,
+       DB_NAME() AS BancoAtual,
+       N'Use o script observador em outra conexao SQLCMD com o ID da sessao de teste.' AS Orientacao;
 
 /* 8.6 - Query Store: consulta apenas estado, IDs e contagens; nao imprime SQL-text. */
 DECLARE @EstadoQueryStore nvarchar(60);

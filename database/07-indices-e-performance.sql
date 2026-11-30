@@ -1,8 +1,7 @@
 /*
     LojaVirtual | Roteiro 7: indices e desempenho
     Execute depois dos Roteiros 0 a 6.
-    STATISTICS PROFILE fornece plano real no sqlcmd; no SSMS, Ctrl+M habilita
-    o plano de execucao real para as mesmas consultas.
+    STATISTICS PROFILE fornece plano e linhas reais no SQLCMD.
 */
 USE [LojaVirtual];
 GO
@@ -58,6 +57,26 @@ ELSE
     PRINT 'Indice ja existia ao iniciar: a linha de base sem indice nao foi repetida; consulte a evidencia da primeira execucao.';
 
 /* 7.2 - YEAR(DataPedido) e intervalo devem retornar as mesmas linhas. */
+PRINT 'Consulta A medida diretamente: YEAR(DataPedido)';
+SET STATISTICS PROFILE ON;
+SELECT p.PedidoID, p.ClienteID, p.DataPedido, p.StatusPedido, p.ValorTotal
+FROM dbo.Pedidos AS p
+WHERE YEAR(p.DataPedido) = @Ano
+ORDER BY p.DataPedido, p.PedidoID;
+SET STATISTICS PROFILE OFF;
+
+PRINT 'Consulta B medida diretamente: intervalo semiaberto';
+SET STATISTICS PROFILE ON;
+SELECT p.PedidoID, p.ClienteID, p.DataPedido, p.StatusPedido, p.ValorTotal
+FROM dbo.Pedidos AS p
+WHERE p.DataPedido >= @DataInicial
+  AND p.DataPedido < @DataFinal
+ORDER BY p.DataPedido, p.PedidoID;
+SET STATISTICS PROFILE OFF;
+
+/* As consultas abaixo materializam os conjuntos apenas para conferir igualdade. */
+SET STATISTICS IO OFF;
+SET STATISTICS TIME OFF;
 DECLARE @ConsultaAno TABLE
 (
     PedidoID int NOT NULL PRIMARY KEY,
@@ -73,13 +92,11 @@ DECLARE @ConsultaIntervalo TABLE
     ValorTotal decimal(12,2) NOT NULL
 );
 
-PRINT 'Consulta A: YEAR(DataPedido)';
 INSERT INTO @ConsultaAno (PedidoID, DataPedido, StatusPedido, ValorTotal)
 SELECT p.PedidoID, p.DataPedido, p.StatusPedido, p.ValorTotal
 FROM dbo.Pedidos AS p
 WHERE YEAR(p.DataPedido) = @Ano;
 
-PRINT 'Consulta B: intervalo semiaberto de datas';
 INSERT INTO @ConsultaIntervalo (PedidoID, DataPedido, StatusPedido, ValorTotal)
 SELECT p.PedidoID, p.DataPedido, p.StatusPedido, p.ValorTotal
 FROM dbo.Pedidos AS p
@@ -118,6 +135,8 @@ BEGIN
 END;
 
 PRINT 'Consulta de pedidos por cliente e periodo depois do indice';
+SET STATISTICS IO ON;
+SET STATISTICS TIME ON;
 SET STATISTICS PROFILE ON;
 SELECT p.PedidoID, p.DataPedido, p.StatusPedido, p.ValorTotal
 FROM dbo.Pedidos AS p

@@ -1,0 +1,197 @@
+﻿Contexto do banco de dados alterado para 'LojaVirtual'.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+Tempo de análise e compilação do SQL Server: 
+   Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+Execucao normal: CURSOR_STATUS confirmou o cursor desalocado.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+Resultado produzido pelo cursor
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+Tempo de análise e compilação do SQL Server: 
+   Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+ProdutoID   Produto                                                                                                                                                Estoque     NivelAlerta Mensagem                                                                                                                                                                                                                                                  
+----------- ------------------------------------------------------------------------------------------------------------------------------------------------------ ----------- ----------- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+          6 Headset USB                                                                                                                                                      4 ATENCAO     Estoque baixo: 4 unidade(s).                                                                                                                                                                                                                              
+          7 Cadeira Escritório                                                                                                                                               4 ATENCAO     Estoque baixo: 4 unidade(s).                                                                                                                                                                                                                              
+          9 Cabo HDMI                                                                                                                                                        0 URGENTE     Produto sem unidades em estoque.                                                                                                                                                                                                                          
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 1 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+Erro controlado capturado; CURSOR_STATUS confirmou o cursor desalocado.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+Tempo de análise e compilação do SQL Server: 
+   Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+Resultado produzido por INSERT INTO SELECT
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+Tempo de análise e compilação do SQL Server: 
+   Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+ProdutoID   Produto                                                                                                                                                Estoque     NivelAlerta Mensagem                                                                                                                                                                                                                                                  
+----------- ------------------------------------------------------------------------------------------------------------------------------------------------------ ----------- ----------- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+          6 Headset USB                                                                                                                                                      4 ATENCAO     Estoque baixo: 4 unidade(s).                                                                                                                                                                                                                              
+          7 Cadeira Escritório                                                                                                                                               4 ATENCAO     Estoque baixo: 4 unidade(s).                                                                                                                                                                                                                              
+          9 Cabo HDMI                                                                                                                                                        0 URGENTE     Produto sem unidades em estoque.                                                                                                                                                                                                                          
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+Tempo de análise e compilação do SQL Server: 
+   Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+Abordagem InstrucoesDeControle DuracaoMS   AlertasProduzidos
+--------- -------------------- ----------- -----------------
+Cursor                       6           0                 3
+Set-based                    1           0                 3
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+Tempo de análise e compilação do SQL Server: 
+   Tempo de CPU = 0 ms, tempo decorrido = 2 ms.
+
+ Tempos de Execução do SQL Server:
+ Tempo de CPU = 0 ms, tempo decorrido = 0 ms.
+Alertas URGENTE: 1; alertas ATENCAO: 2.
+AlertaID    Produto                                                                                                                                                Estoque     NivelAlerta DataAlerta                             Mensagem                                                                                                                                                                                                                                                  
+----------- ------------------------------------------------------------------------------------------------------------------------------------------------------ ----------- ----------- -------------------------------------- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+          2 Cadeira Escritório                                                                                                                                               4 ATENCAO                        2026-11-26 20:56:33 Estoque baixo: 4 unidade(s).                                                                                                                                                                                                                              
+          1 Headset USB                                                                                                                                                      4 ATENCAO                        2026-11-26 20:56:33 Estoque baixo: 4 unidade(s).                                                                                                                                                                                                                              
+          3 Cabo HDMI                                                                                                                                                        0 URGENTE                        2026-11-26 20:56:33 Produto sem unidades em estoque.                                                                                                                                                                                                                          
+Roteiro 6 executado; cursor e operacao set-based conferidos.

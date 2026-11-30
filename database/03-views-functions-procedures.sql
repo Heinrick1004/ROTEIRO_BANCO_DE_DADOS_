@@ -24,6 +24,7 @@ GO
 CREATE OR ALTER VIEW dbo.vw_ResumoPedidos
 AS
     SELECT p.PedidoID,
+           p.ClienteID,
            c.Nome AS Cliente,
            p.DataPedido,
            p.StatusPedido,
@@ -35,7 +36,7 @@ AS
         ON c.ClienteID = p.ClienteID
     LEFT JOIN dbo.ItensPedido AS ip
         ON ip.PedidoID = p.PedidoID
-    GROUP BY p.PedidoID, c.Nome, p.DataPedido, p.StatusPedido;
+    GROUP BY p.PedidoID, p.ClienteID, c.Nome, p.DataPedido, p.StatusPedido;
 GO
 
 CREATE OR ALTER VIEW dbo.vw_ClientesSemPedidos
@@ -88,14 +89,12 @@ BEGIN
     IF NOT EXISTS (SELECT 1 FROM dbo.Clientes WHERE ClienteID = @ClienteID)
         THROW 51031, 'Cliente nao encontrado.', 1;
 
-    SELECT p.PedidoID, p.ClienteID, c.Nome AS Cliente,
-           p.DataPedido, p.StatusPedido, p.ValorTotal
-    FROM dbo.Pedidos AS p
-    INNER JOIN dbo.Clientes AS c
-        ON c.ClienteID = p.ClienteID
-    WHERE p.ClienteID = @ClienteID
-      AND (@StatusPedido IS NULL OR p.StatusPedido = @StatusPedido)
-    ORDER BY p.DataPedido, p.PedidoID;
+    SELECT PedidoID, ClienteID, Cliente, DataPedido, StatusPedido,
+           QuantidadeItens, QuantidadeUnidades, ValorCalculado
+    FROM dbo.vw_ResumoPedidos
+    WHERE ClienteID = @ClienteID
+      AND (@StatusPedido IS NULL OR StatusPedido = @StatusPedido)
+    ORDER BY DataPedido DESC, PedidoID DESC;
 END;
 GO
 
@@ -131,7 +130,9 @@ GO
 /* 3.4 - Testes das views e das funcoes. */
 DECLARE @ClienteComPedidoID int;
 DECLARE @ClienteSemPedidoID int;
+DECLARE @ClienteSemPedidoCriado bit = 0;
 DECLARE @ProdutoTesteID int;
+DECLARE @StatusPedidoTeste nvarchar(20);
 
 SELECT @ClienteComPedidoID = ClienteID
 FROM dbo.Clientes
@@ -139,7 +140,18 @@ WHERE Email = N'ana.souza@lojavirtual.local';
 
 SELECT @ClienteSemPedidoID = ClienteID
 FROM dbo.Clientes
-WHERE Email = N'diego.alves@lojavirtual.local';
+WHERE Email = N'teste.r3.sem.pedidos@lojavirtual.local';
+
+IF @ClienteSemPedidoID IS NULL
+BEGIN
+    INSERT INTO dbo.Clientes (Nome, Email, Cidade, Estado)
+    VALUES (N'Cliente Teste R3', N'teste.r3.sem.pedidos@lojavirtual.local', N'Santos', 'SP');
+    SET @ClienteSemPedidoID = CONVERT(int, SCOPE_IDENTITY());
+    SET @ClienteSemPedidoCriado = 1;
+END;
+
+IF EXISTS (SELECT 1 FROM dbo.Pedidos WHERE ClienteID = @ClienteSemPedidoID)
+    THROW 51048, 'Validacao R3: o cliente fixture precisa permanecer sem pedidos.', 1;
 
 SELECT @ProdutoTesteID = ProdutoID
 FROM dbo.Produtos
@@ -148,8 +160,68 @@ WHERE Nome = N'Mouse Wireless';
 IF @ClienteComPedidoID IS NULL OR @ClienteSemPedidoID IS NULL OR @ProdutoTesteID IS NULL
     THROW 51042, 'Validacao R3: faltam registros de demonstracao necessarios aos testes.', 1;
 
+SELECT TOP (1) @StatusPedidoTeste = StatusPedido
+FROM dbo.Pedidos
+WHERE ClienteID = @ClienteComPedidoID
+ORDER BY DataPedido DESC, PedidoID DESC;
+
+IF @StatusPedidoTeste IS NULL
+    THROW 51049, 'Validacao R3: o cliente de teste precisa possuir ao menos um pedido.', 1;
+
 PRINT 'Teste da funcao escalar: 3 x R$ 10,00';
 SELECT dbo.fn_CalcularSubtotal(3, 10.00) AS SubtotalCalculado;
+
+PRINT 'Subtotal de cada item calculado pela funcao escalar';
+SELECT ip.ItemPedidoID, ip.PedidoID, pr.Nome AS Produto,
+       ip.Quantidade, ip.PrecoUnitario,
+       dbo.fn_CalcularSubtotal(ip.Quantidade, ip.PrecoUnitario) AS SubtotalCalculado
+FROM dbo.ItensPedido AS ip
+INNER JOIN dbo.Produtos AS pr
+    ON pr.ProdutoID = ip.ProdutoID
+ORDER BY ip.PedidoID, ip.ItemPedidoID;
+
+PRINT 'Comparacao do total calculado pela funcao com vw_ResumoPedidos';
+;WITH TotaisPelaFuncao AS
+(
+    SELECT p.PedidoID,
+           CONVERT(decimal(12,2), COALESCE
+           (
+               SUM(dbo.fn_CalcularSubtotal(ip.Quantidade, ip.PrecoUnitario)),
+               0
+           )) AS ValorCalculadoPelaFuncao
+    FROM dbo.Pedidos AS p
+    LEFT JOIN dbo.ItensPedido AS ip
+        ON ip.PedidoID = p.PedidoID
+    GROUP BY p.PedidoID
+)
+SELECT v.PedidoID, v.Cliente, v.ValorCalculado,
+       t.ValorCalculadoPelaFuncao
+FROM dbo.vw_ResumoPedidos AS v
+INNER JOIN TotaisPelaFuncao AS t
+    ON t.PedidoID = v.PedidoID
+ORDER BY v.PedidoID;
+
+IF EXISTS
+(
+    SELECT 1
+    FROM dbo.vw_ResumoPedidos AS v
+    INNER JOIN
+    (
+        SELECT p.PedidoID,
+               CONVERT(decimal(12,2), COALESCE
+               (
+                   SUM(dbo.fn_CalcularSubtotal(ip.Quantidade, ip.PrecoUnitario)),
+                   0
+               )) AS ValorCalculadoPelaFuncao
+        FROM dbo.Pedidos AS p
+        LEFT JOIN dbo.ItensPedido AS ip
+            ON ip.PedidoID = p.PedidoID
+        GROUP BY p.PedidoID
+    ) AS t
+        ON t.PedidoID = v.PedidoID
+    WHERE v.ValorCalculado <> t.ValorCalculadoPelaFuncao
+)
+    THROW 51047, 'Teste R3 falhou: a funcao escalar difere do valor calculado pela view.', 1;
 
 PRINT 'Teste da funcao de tabela para cliente com pedidos';
 SELECT PedidoID, ClienteID, DataPedido, StatusPedido, ValorTotal
@@ -170,7 +242,7 @@ FROM dbo.vw_ProdutosAtivos
 ORDER BY Produto;
 
 PRINT 'Teste de vw_ResumoPedidos';
-SELECT PedidoID, Cliente, DataPedido, StatusPedido,
+SELECT PedidoID, ClienteID, Cliente, DataPedido, StatusPedido,
        QuantidadeItens, QuantidadeUnidades, ValorCalculado
 FROM dbo.vw_ResumoPedidos
 ORDER BY DataPedido;
@@ -181,8 +253,8 @@ FROM dbo.vw_ClientesSemPedidos
 ORDER BY Nome;
 
 /* 3.5 - Testes da procedure de pedidos: status, NULL e cliente sem compras. */
-PRINT 'Pedidos de Ana com status Pendente';
-EXEC dbo.sp_ListarPedidosCliente @ClienteID = @ClienteComPedidoID, @StatusPedido = N'Pendente';
+PRINT CONCAT('Pedidos de Ana com status existente: ', @StatusPedidoTeste);
+EXEC dbo.sp_ListarPedidosCliente @ClienteID = @ClienteComPedidoID, @StatusPedido = @StatusPedidoTeste;
 
 PRINT 'Todos os pedidos de Ana (status NULL)';
 EXEC dbo.sp_ListarPedidosCliente @ClienteID = @ClienteComPedidoID, @StatusPedido = NULL;
@@ -254,6 +326,20 @@ IF @ErroTeste <> 51034
 PRINT CONCAT('Produto inexistente rejeitado pela procedure; erro ', @ErroTeste, '.');
 
 PRINT 'Resumo conceitual: views encapsulam consultas sem parametros; functions retornam um valor ou tabela e podem ser compostas em consultas; procedures executam uma rotina, aceitam parametros e podem alterar dados ou retornar conjuntos e parametros OUTPUT.';
+
+IF @ClienteSemPedidoCriado = 1
+BEGIN
+    DELETE FROM dbo.Clientes
+    WHERE ClienteID = @ClienteSemPedidoID
+      AND Email = N'teste.r3.sem.pedidos@lojavirtual.local'
+      AND NOT EXISTS
+      (
+          SELECT 1 FROM dbo.Pedidos WHERE ClienteID = @ClienteSemPedidoID
+      );
+
+    IF @@ROWCOUNT <> 1
+        THROW 51070, 'Validacao R3: a linha fixture sem pedidos nao foi removida com seguranca.', 1;
+END;
 
 /* 3.7 - Confirmacao dos objetos criados. */
 IF (SELECT COUNT(*) FROM sys.views WHERE name IN

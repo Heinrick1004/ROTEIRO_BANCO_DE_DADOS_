@@ -316,7 +316,7 @@ GO
 
 /*
     TESTE MANUAL/DUAS CONEXOES - pagamento concorrente do mesmo pedido
-    Rode simultaneamente o mesmo bloco em duas janelas do SSMS (ou duas conexoes sqlcmd).
+    Rode simultaneamente o mesmo bloco em duas conexoes SQLCMD.
     O pedido de 02/05/2026 e deliberadamente reservado para esse teste.
 
     DECLARE @PedidoID int;

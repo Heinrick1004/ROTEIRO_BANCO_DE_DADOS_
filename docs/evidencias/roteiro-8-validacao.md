@@ -8,7 +8,7 @@ Executado em 26/11/2026 no banco `LojaVirtual`.
 - A busca por `Cabo` retornou Cabo HDMI como `Indisponível`. Um termo sem correspondência e um termo com apóstrofo retornaram zero linhas sem erro de sintaxe.
 - O contexto de segurança foi revertido após os testes normais e após um erro controlado capturado no `CATCH`.
 - Query Store estava `READ_WRITE`, com captura `AUTO`; as consultas às tabelas de Query Store selecionaram IDs, tamanhos e métricas, sem registrar o texto SQL.
-- O monitoramento consultou somente a sessão corrente. A linha com login e host não foi persistida neste relatório.
+- O teste de monitoramento em duas conexões SQLCMD observa somente o ID explícito de uma sessão de teste e retorna métricas sem login, host ou texto SQL; as saídas reais estão em `roteiro-8-monitoramento-sessao-A.log` e `roteiro-8-monitoramento-sqlcmd-B.log`.
 - A procedure `sp_AtualizarPrecoProduto` foi revisada; o papel de catálogo não pode executá-la nem processar pagamentos.
 
-O SSMS não está instalado no ambiente, portanto não há captura de tela. Esta evidência é um resumo dos resultados reais do SQLCMD.
+O ambiente não tinha SSMS instalado, portanto não há capturas de interface. Esta evidência é um resumo dos resultados reais do SQLCMD.

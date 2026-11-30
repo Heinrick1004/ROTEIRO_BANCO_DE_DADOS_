@@ -3,8 +3,26 @@
 ## Pré-requisitos
 
 - SQL Server 2022 (versão principal 16) ou compatível mais recente;
-- SSMS ou SQLCMD conectado à instância pretendida;
+- SQLCMD conectado à instância pretendida;
 - Permissão para consultar o servidor e criar o banco `LojaVirtual`.
+
+## Execução com SQLCMD
+
+Execute os comandos abaixo no PowerShell a partir da raiz do projeto, substituindo `<instancia>` pelo nome da instância. A opção `-b` devolve código de saída diferente de zero quando há erro; `-o` grava a saída real no arquivo indicado; `-f 65001` usa UTF-8. Os exemplos incluem `-C` para a instância local de laboratório auditada, cujo certificado não era confiável no cliente; em uma instância remota, use certificado confiável e retire essa opção.
+
+```powershell
+sqlcmd -S "<instancia>" -C -f 65001 -E -d master -b -i database/00-verificacao-ambiente.sql -o docs/evidencias/roteiro-0-verificacao.log
+sqlcmd -S "<instancia>" -C -f 65001 -E -d master -b -i database/01-criacao-e-manipulacao.sql -o docs/evidencias/roteiro-1-execucao.log
+sqlcmd -S "<instancia>" -C -f 65001 -E -d LojaVirtual -b -i database/02-consultas-e-analises.sql -o docs/evidencias/roteiro-2-execucao.log
+sqlcmd -S "<instancia>" -C -f 65001 -E -d LojaVirtual -b -i database/03-views-functions-procedures.sql -o docs/evidencias/roteiro-3-execucao.log
+sqlcmd -S "<instancia>" -C -f 65001 -E -d LojaVirtual -b -i database/04-triggers-e-auditoria.sql -o docs/evidencias/roteiro-4-execucao.log
+sqlcmd -S "<instancia>" -C -f 65001 -E -d LojaVirtual -b -i database/05-transacoes-e-concorrencia.sql -o docs/evidencias/roteiro-5-execucao.log
+sqlcmd -S "<instancia>" -C -f 65001 -E -d LojaVirtual -b -i database/06-cursores-e-estruturas-tsql.sql -o docs/evidencias/roteiro-6-execucao.log
+sqlcmd -S "<instancia>" -C -f 65001 -E -d LojaVirtual -b -i database/07-indices-e-performance.sql -o docs/evidencias/roteiro-7-execucao.log
+sqlcmd -S "<instancia>" -C -f 65001 -E -d LojaVirtual -b -i database/08-seguranca-e-monitoramento.sql -o docs/evidencias/roteiro-8-execucao.log
+```
+
+Use um nome de saída distinto ao repetir um roteiro para preservar evidências anteriores. Para a concorrência do Roteiro 5, abra duas conexões SQLCMD e execute o bloco identificado como Sessão A/B. Para a observação do Roteiro 8, execute `database/08-sessao-observada.sql` em uma conexão, copie o ID retornado e, durante a espera de 60 segundos, rode `database/08-monitor-sessao.sql` na outra com `-v SessaoAlvo=<ID>`. O observador exige permissão de monitoramento já concedida; se ela não existir, registre a limitação sem alterá-la.
 
 ## Roteiro 0 — verificação do ambiente
 
@@ -22,7 +40,7 @@ Execute `database/02-consultas-e-analises.sql` depois do Roteiro 1. O script adi
 
 ## Roteiro 3 — views, funções e procedures
 
-Execute `database/03-views-functions-procedures.sql` depois dos Roteiros 0 a 2. O script cria três views, uma função escalar, uma função de tabela inline e duas procedures. Os testes usam referências por e-mail/nome, validam os casos com e sem pedidos, filtram por status e NULL, rejeitam cliente/produto inexistente e preço zero e conferem pela view o preço atualizado.
+Execute `database/03-views-functions-procedures.sql` depois dos Roteiros 0 a 2. O script cria três views, uma função escalar, uma função de tabela inline e duas procedures. Os testes usam referências por e-mail/nome, comparam os subtotais funcionais por item com o resumo da view, filtram por um status existente e NULL, validam cliente com pedidos e um fixture temporário sem pedidos, rejeitam cliente/produto inexistente e preço zero e conferem pela view o preço atualizado. O fixture temporário mantém o teste válido mesmo depois que os roteiros seguintes criam pedidos para Diego.
 
 Em 26/11/2026, a execução criou os sete objetos; o cálculo de exemplo retornou R$ 30,00, a atualização afetou uma linha e a view mostrou Mouse Wireless por R$ 95,00. Os erros esperados foram 51031 (cliente inexistente), 51033 (preço zero) e 51034 (produto inexistente). A primeira tentativa revelou a exigência de `CREATE OR ALTER VIEW` iniciar um lote; o `GO` foi corrigido e a execução posterior passou. Saída em `docs/evidencias/roteiro-3-execucao.log`.
 
@@ -40,7 +58,7 @@ Execute `database/05-transacoes-e-concorrencia.sql` depois dos Roteiros 0 a 4. A
 
 Em 26/11/2026, pagamento válido, pedido inexistente, pedido já Pago e falta de estoque foram testados. Os erros não deixaram pagamentos parciais; o estoque não mudou no caso rejeitado; `@@TRANCOUNT` e `XACT_STATE()` terminaram em zero. Duas conexões SQLCMD executaram `05-sessao-concorrente.sql` ao mesmo tempo: uma concluiu e a outra foi rejeitada, com exatamente um pagamento e uma unidade de estoque baixada.
 
-O teste de mesmo produto comparou READ COMMITTED (Sessão B: 4 ms) com SERIALIZABLE (Sessão B: 4.410 ms, enquanto a Sessão A manteve a transação por cerca de 6 s). A consulta DMV de espera não retornou linhas durante a amostra; portanto, o resultado documentado é o tempo medido, sem atribuir um `wait_type` observado. O SSMS não está instalado; foram usadas conexões SQLCMD separadas. Os blocos para repetir no SSMS estão nos scripts `05-*`. Os logs estão em `docs/evidencias/`.
+O teste de mesmo produto comparou READ COMMITTED (Sessão B: 4 ms) com SERIALIZABLE (Sessão B: 4.410 ms, enquanto a Sessão A manteve a transação por cerca de 6 s). A consulta DMV de espera não retornou linhas durante a amostra; portanto, o resultado documentado é o tempo medido, sem atribuir um `wait_type` observado. As conexões foram abertas separadamente por SQLCMD. O ambiente não tinha SSMS instalado. Os blocos estão nos scripts `05-*`; os logs estão em `docs/evidencias/`.
 
 ## Roteiro 6 — cursores e estruturas T-SQL
 
@@ -52,7 +70,7 @@ O cursor usa seis comandos de controle (DECLARE, OPEN, FETCH, WHILE, CLOSE e DEA
 
 ## Roteiro 7 — índices e desempenho
 
-Execute `database/07-indices-e-performance.sql` depois dos Roteiros 0 a 6. O script registra os índices preexistentes, compara YEAR com um intervalo semiaberto, cria `IX_Pedidos_Cliente_Data` apenas se ausente, mede os filtros por cliente/data e executa `DBCC SHOW_STATISTICS`. Usa `STATISTICS PROFILE` para plano real e `STATISTICS IO/TIME`; no SSMS, Ctrl+M mostra o plano visual equivalente.
+Execute `database/07-indices-e-performance.sql` depois dos Roteiros 0 a 6. O script registra os índices preexistentes, compara YEAR com um intervalo semiaberto, cria `IX_Pedidos_Cliente_Data` apenas se ausente, mede os filtros por cliente/data e executa `DBCC SHOW_STATISTICS`. Usa `STATISTICS PROFILE` para plano real e `STATISTICS IO/TIME`. As consultas comparadas são medidas diretamente; a materialização em tabelas variáveis ocorre separadamente, apenas para conferir a igualdade dos resultados.
 
 Executado em 26/11/2026: a consulta principal retornou uma linha; o plano inicial mostrou Clustered Index Scan e o plano posterior Index Seek. Ambos fizeram duas leituras lógicas e reportaram 0 ms. YEAR e intervalo retornaram seis linhas idênticas e duas leituras lógicas cada na tabela `Pedidos`. O filtro por `DataPedido` sozinho fez Index Scan, pois `ClienteID` é a primeira chave do índice composto; o filtro por cliente e período fez Index Seek. A análise de vendas mostrou Clustered Index Scan em `ItensPedido`, Index Scan em `Produtos`, Nested Loops, Stream Aggregate e Sort. Não houve Table Scan porque as tabelas têm índice clusterizado, nem Key Lookup porque a consulta principal foi coberta pelo índice. O índice proposto para `ItensPedido` não foi criado. A base tem poucos registros, então os tempos não demonstram ganho prático; a mudança de operador é observável. As saídas estão em `docs/evidencias/roteiro-7-execucao.log`, `roteiro-7-reexecucao.log` e `roteiro-7-validacao.log`.
 
@@ -64,7 +82,7 @@ Execute `database/08-seguranca-e-monitoramento.sql` depois dos Roteiros 0 a 7. O
 
 Em 26/11/2026, a view e a procedure de busca funcionaram no contexto do usuário. A leitura direta de `Produtos` foi negada com erro 229; a matriz de permissões foi view SELECT=1, tabela SELECT=0, busca EXECUTE=1, atualização de preço EXECUTE=0 e pagamento EXECUTE=0. Termos comum, inexistente e com apóstrofo foram testados. Um erro controlado confirmou a reversão do contexto no `CATCH`. O procedimento de atualização do Roteiro 3 foi revisado quanto a schema, colunas, tipos, credenciais, validação, transação e ausência de permissão para o papel.
 
-Query Store estava READ_WRITE, com captura AUTO; as consultas de plano/runtime foram executadas sem imprimir o texto SQL. O monitoramento consultou apenas a sessão corrente. Sua linha com `login_name` e `host_name` não foi gravada em evidência; nenhum dado de outras sessões foi consultado para o relatório. O SSMS não está instalado neste ambiente, então não há captura de tela; os scripts foram executados pelo SQLCMD. O resumo validado está em `docs/evidencias/roteiro-8-validacao.md`.
+Query Store estava READ_WRITE, com captura AUTO; as consultas de plano/runtime foram executadas sem imprimir o texto SQL. O monitoramento do Roteiro 8 é reproduzido com duas conexões SQLCMD e observa somente o ID explícito da sessão de teste. O resultado contém ID e métricas, sem login, host ou texto SQL. O observador requer permissão já concedida; não há tentativa de contorná-la. O ambiente não tinha SSMS instalado, então não há capturas de interface. Os resumos e a nova evidência sanitizada estão em `docs/evidencias/`.
 
 ## Estado final
 
